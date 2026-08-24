@@ -379,7 +379,7 @@
       .sort((a, b) => b[1] - a[1])
       .map(([w]) => w);
 
-    const phraseMatches = jdText.match(/\b[A-Z][a-zA-Z0-9+.#]*(?:\s+[A-Z][a-zA-Z0-9+.#]*){1,2}\b/g) || [];
+    const phraseMatches = jdText.match(/\b[A-Z][a-zA-Z0-9+#]*(?:\s+[A-Z][a-zA-Z0-9+#]*){1,2}\b/g) || [];
     const phrases = [];
     const seenPhrases = new Set();
     for (const p of phraseMatches){
