@@ -1,0 +1,511 @@
+<title>Resume Scan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,440;9..144,560;9..144,620&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root{
+    --bg: #F5F6F1;
+    --surface: #FFFFFF;
+    --surface-sunken: #EEF0EA;
+    --text: #1C231F;
+    --text-muted: #5C665F;
+    --border: #DCE0D7;
+    --accent: #146C5E;
+    --accent-strong: #0E4F45;
+    --accent-tint: #E4EFEA;
+    --warn: #A2660F;
+    --warn-tint: #F6ECD9;
+    --critical: #A63A34;
+    --critical-tint: #F5E4E1;
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(20,30,25,0.04), 0 8px 24px -12px rgba(20,30,25,0.12);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #121815;
+      --surface: #19211D;
+      --surface-sunken: #212A24;
+      --text: #E9EDE7;
+      --text-muted: #98A69C;
+      --border: #2C362F;
+      --accent: #45AE93;
+      --accent-strong: #6FC7AF;
+      --accent-tint: #1C2E28;
+      --warn: #E0AA57;
+      --warn-tint: #2E2A1A;
+      --critical: #E3837C;
+      --critical-tint: #33201E;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #121815;
+    --surface: #19211D;
+    --surface-sunken: #212A24;
+    --text: #E9EDE7;
+    --text-muted: #98A69C;
+    --border: #2C362F;
+    --accent: #45AE93;
+    --accent-strong: #6FC7AF;
+    --accent-tint: #1C2E28;
+    --warn: #E0AA57;
+    --warn-tint: #2E2A1A;
+    --critical: #E3837C;
+    --critical-tint: #33201E;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  h1{
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: clamp(30px, 4.2vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 10px 0 14px;
+    text-wrap: balance;
+    max-width: 16ch;
+  }
+  .lede{
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 58ch;
+    margin: 0 0 6px;
+  }
+  .privacy-note{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+  }
+  .privacy-note .dot{
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  .console{
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 680px){
+    .console{ grid-template-columns: 1fr; }
+  }
+  .field{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .field-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .field-label{
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+  .field-count{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  textarea{
+    resize: vertical;
+    min-height: 220px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-sunken);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 12px;
+  }
+  textarea::placeholder{ color: var(--text-muted); opacity: 0.85; }
+  textarea:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .actions{
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  button.primary{
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    color: #F4FAF7;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  button.primary:hover{ background: var(--accent-strong); }
+  button.primary:active{ transform: translateY(1px); }
+  button.primary:focus-visible{ outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  button.primary:disabled{ opacity: 0.5; cursor: not-allowed; }
+  .hint-inline{
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  #results{ display: none; margin-top: 48px; }
+  #results.visible{ display: block; }
+
+  .report-head{
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 560px){
+    .report-head{ flex-direction: column; align-items: flex-start; }
+  }
+  .gauge{
+    width: 108px; height: 108px;
+    border-radius: 50%;
+    flex: none;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .gauge::after{
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .gauge-value{
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+  .report-summary .band{
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 560;
+    margin: 0 0 4px;
+  }
+  .report-summary .band-detail{
+    font-size: 14.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .section-label{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 32px 0 12px;
+  }
+
+  .chips{ display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    line-height: 1.3;
+  }
+  .chip.matched{ background: var(--accent-tint); color: var(--accent-strong); }
+  .chip.missing{
+    background: transparent;
+    color: var(--warn);
+    border: 1px solid var(--warn);
+  }
+
+  .checklist{ display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .check-row{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    background: var(--surface);
+    font-size: 14px;
+  }
+  .check-row + .check-row{ border-top: 1px solid var(--border); }
+  .check-mark{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    flex: none;
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .check-row.pass .check-mark{ background: var(--accent-tint); color: var(--accent-strong); }
+  .check-row.warn .check-mark{ background: var(--warn-tint); color: var(--warn); }
+  .check-body b{ display: block; font-weight: 600; margin-bottom: 2px; }
+  .check-body span{ color: var(--text-muted); font-size: 13.5px; }
+
+  footer{
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    button.primary{ transition: none; }
+  }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">ATS Resume Scan</p>
+  <h1>Will your resume clear the scan?</h1>
+  <p class="lede">Paste your resume and a job description. Get the keyword match an applicant-tracking system would see, plus a quick check for the formatting issues that trip them up.</p>
+  <p class="privacy-note"><span class="dot"></span>Runs entirely in your browser — nothing you paste is uploaded anywhere.</p>
+
+  <div class="console">
+    <div class="field">
+      <div class="field-head">
+        <span class="field-label">Your resume</span>
+        <span class="field-count" id="count-resume">0 words</span>
+      </div>
+      <textarea id="resume" placeholder="Paste the text of your resume here..."></textarea>
+    </div>
+    <div class="field">
+      <div class="field-head">
+        <span class="field-label">Job description</span>
+        <span class="field-count" id="count-jd">0 words</span>
+      </div>
+      <textarea id="jd" placeholder="Paste the job posting text here..."></textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="analyze" disabled>Run the scan</button>
+    <span class="hint-inline">Paste both fields to enable</span>
+  </div>
+
+  <div id="results">
+    <div class="report-head">
+      <div class="gauge" id="gauge"><span class="gauge-value" id="gauge-value">0%</span></div>
+      <div class="report-summary">
+        <p class="band" id="band-label">—</p>
+        <p class="band-detail" id="band-detail">—</p>
+      </div>
+    </div>
+
+    <p class="section-label">Matched keywords</p>
+    <div class="chips" id="chips-matched"></div>
+
+    <p class="section-label">Missing from your resume</p>
+    <div class="chips" id="chips-missing"></div>
+
+    <p class="section-label">Format check</p>
+    <div class="checklist" id="checklist"></div>
+  </div>
+
+  <footer>Keyword extraction is frequency-based and heuristic — treat the score as a directional signal, not a verdict.</footer>
+</div>
+
+<script>
+  const STOPWORDS = new Set(("a an the and or but if then else for to of in on at by with from as is are was were be been being this that these those it its you your we our they their he she his her will would should can could may might must shall not no do does did have has had i me my mine us them who whom which what when where why how about into through during before after above below up down out off over under again further than too very s t just don now also etc including include includes within across per role job work working team teams company years year strong excellent ability abilities skill skills experience experienced responsibilities requirement requirements required preferred plus looking seeking candidate candidates position opportunity opportunities such more most all any some other").split(" "));
+
+  const SENTENCE_STARTERS = new Set(["the","this","that","these","those","we","our","you","your","if","in","as","a","an","job","role","it","they","he","she","i","or","and","but","please","note","must","should","will","key","who","what","when","where","why","how","apply","about"]);
+
+  function escapeHtml(str){
+    return str.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function wordCount(text){
+    const t = text.trim();
+    return t ? t.split(/\s+/).length : 0;
+  }
+
+  function extractKeywords(jdText){
+    const freq = new Map();
+    const words = jdText.toLowerCase().match(/[a-z][a-z0-9+.#]{2,}/g) || [];
+    for (const w of words){
+      if (STOPWORDS.has(w)) continue;
+      freq.set(w, (freq.get(w) || 0) + 1);
+    }
+    const singleWords = [...freq.entries()]
+      .filter(([w, c]) => c >= 2 || w.length >= 5)
+      .sort((a, b) => b[1] - a[1])
+      .map(([w]) => w);
+
+    const phraseMatches = jdText.match(/\b[A-Z][a-zA-Z0-9+.#]*(?:\s+[A-Z][a-zA-Z0-9+.#]*){1,2}\b/g) || [];
+    const phrases = [];
+    const seenPhrases = new Set();
+    for (const p of phraseMatches){
+      const firstWord = p.split(/\s+/)[0].toLowerCase();
+      if (SENTENCE_STARTERS.has(firstWord)) continue;
+      const key = p.toLowerCase();
+      if (seenPhrases.has(key)) continue;
+      seenPhrases.add(key);
+      phrases.push(p);
+    }
+
+    const combined = [...phrases, ...singleWords.filter(w => !phrases.some(p => p.toLowerCase().includes(w)))];
+    return combined.slice(0, 24);
+  }
+
+  function keywordInText(keyword, text){
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp("\\b" + escaped + "\\b", "i");
+    return re.test(text);
+  }
+
+  function scoreBand(pct){
+    if (pct >= 75) return { label: "Strong match", tone: "good" };
+    if (pct >= 50) return { label: "Needs improvement", tone: "warn" };
+    return { label: "Weak match", tone: "critical" };
+  }
+
+  function toneColor(tone){
+    return tone === "good" ? "var(--accent)" : tone === "warn" ? "var(--warn)" : "var(--critical)";
+  }
+
+  function runChecks(resumeText){
+    const checks = [];
+    const words = wordCount(resumeText);
+
+    const hasEmail = /[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}/.test(resumeText);
+    checks.push({
+      pass: hasEmail,
+      title: "Contact info",
+      detail: hasEmail ? "An email address was found." : "No email address found — make sure it's in plain text, not an image."
+    });
+
+    let lengthOk = true, lengthNote = `${words} words — a solid working length.`;
+    if (words < 180){ lengthOk = false; lengthNote = `${words} words — this reads short for most roles; add more detail.`; }
+    else if (words > 950){ lengthOk = false; lengthNote = `${words} words — consider trimming to keep it scannable.`; }
+    checks.push({ pass: lengthOk, title: "Length", detail: lengthNote });
+
+    const bulletLines = resumeText.split("\n").filter(l => /^\s*[•\-*▪–]/.test(l)).length;
+    const bulletsOk = bulletLines >= 3;
+    checks.push({
+      pass: bulletsOk,
+      title: "Bullet points",
+      detail: bulletsOk ? `${bulletLines} bullet lines detected.` : "Few or no bullet points found — ATS parsers read bulleted achievements more reliably than paragraphs."
+    });
+
+    const headers = ["experience","education","skills","summary","projects","certifications","employment"];
+    const headerHits = headers.filter(h => new RegExp("\\b" + h + "\\b", "i").test(resumeText)).length;
+    const headersOk = headerHits >= 2;
+    checks.push({
+      pass: headersOk,
+      title: "Section headers",
+      detail: headersOk ? "Standard section headers found." : "Use conventional headers like Experience, Education, Skills — parsers key off these."
+    });
+
+    const pronounCount = (resumeText.match(/\b(I|I've|I'm|my|My)\b/g) || []).length;
+    const pronounsOk = pronounCount <= 3;
+    checks.push({
+      pass: pronounsOk,
+      title: "Voice",
+      detail: pronounsOk ? "Written in a resume-appropriate voice." : `Found ${pronounCount} first-person pronouns — most resumes drop "I" and lead with the verb.`
+    });
+
+    return checks;
+  }
+
+  function analyze(){
+    const resumeText = document.getElementById("resume").value;
+    const jdText = document.getElementById("jd").value;
+    const keywords = extractKeywords(jdText);
+
+    const matched = [];
+    const missing = [];
+    for (const k of keywords){
+      (keywordInText(k, resumeText) ? matched : missing).push(k);
+    }
+    const pct = keywords.length ? Math.round((matched.length / keywords.length) * 100) : 0;
+    const band = scoreBand(pct);
+    const color = toneColor(band.tone);
+
+    const gauge = document.getElementById("gauge");
+    gauge.style.background = `conic-gradient(${color} ${pct}%, var(--border) 0)`;
+    document.getElementById("gauge-value").textContent = pct + "%";
+    document.getElementById("gauge-value").style.color = color;
+    document.getElementById("band-label").textContent = band.label;
+    document.getElementById("band-label").style.color = color;
+    document.getElementById("band-detail").textContent = `${matched.length} of ${keywords.length} keywords matched`;
+
+    document.getElementById("chips-matched").innerHTML = matched.length
+      ? matched.map(k => `<span class="chip matched">${escapeHtml(k)}</span>`).join("")
+      : `<span class="hint-inline">None yet — see missing list below.</span>`;
+    document.getElementById("chips-missing").innerHTML = missing.length
+      ? missing.map(k => `<span class="chip missing">${escapeHtml(k)}</span>`).join("")
+      : `<span class="hint-inline">Nothing missing — good coverage.</span>`;
+
+    const checks = runChecks(resumeText);
+    document.getElementById("checklist").innerHTML = checks.map(c => `
+      <div class="check-row ${c.pass ? "pass" : "warn"}">
+        <span class="check-mark">${c.pass ? "✓" : "!"}</span>
+        <span class="check-body"><b>${escapeHtml(c.title)}</b><span>${escapeHtml(c.detail)}</span></span>
+      </div>
+    `).join("");
+
+    document.getElementById("results").classList.add("visible");
+    document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const resumeEl = document.getElementById("resume");
+  const jdEl = document.getElementById("jd");
+  const analyzeBtn = document.getElementById("analyze");
+
+  function syncState(){
+    document.getElementById("count-resume").textContent = wordCount(resumeEl.value) + " words";
+    document.getElementById("count-jd").textContent = wordCount(jdEl.value) + " words";
+    analyzeBtn.disabled = !(resumeEl.value.trim() && jdEl.value.trim());
+  }
+  resumeEl.addEventListener("input", syncState);
+  jdEl.addEventListener("input", syncState);
+  analyzeBtn.addEventListener("click", analyze);
+</script>
